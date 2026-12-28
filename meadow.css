@@ -1,0 +1,77 @@
+:root {
+  --paper: #fff1d3;
+  --ink: #30251e;
+  --berry: #aa1646;
+  --line: #78411b45;
+  --rose: #f9d6cb;
+  font: 112.5%/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+* { box-sizing: border-box }
+body, figure, h1, h2 { margin: 0 }
+img { display: block; max-width: 100%; height: auto }
+a { color: var(--berry); text-underline-offset: .24em; overflow-wrap: anywhere }
+a:hover { text-decoration-thickness: .14em }
+:focus-visible { outline: 3px solid var(--berry); outline-offset: 4px }
+.wrap { width: min(91%, 1200px); margin-inline: auto }
+header, footer, nav, .brand, .eyebrow, .action, figcaption { display: flex; align-items: center; gap: 1rem }
+header, footer { justify-content: space-between; padding-block: 1.25rem; flex-wrap: wrap }
+header { border-bottom: 1px solid var(--line) }
+footer { border-top: 1px solid var(--line); padding-bottom: 3rem }
+nav { font-size: .94rem; flex-wrap: wrap; column-gap: 1.7rem; row-gap: .1rem }
+nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--ink); text-decoration: none }
+nav a:hover, nav a[aria-current] { text-decoration: underline; color: var(--berry) }
+.brand { text-decoration: none; color: var(--ink); font: bold 1.28rem Georgia, serif; letter-spacing: -.04em; gap: .6rem }
+.brand img, .eyebrow img { border-radius: 24% }
+.hero, .plans, .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(1rem, 4vw, 4rem) }
+.hero, .story, .plans, .screens, article { padding-block: clamp(2.1rem, 6vw, 5rem) }
+.eyebrow { text-transform: uppercase; font-size: .78rem; font-weight: 750; color: var(--berry); letter-spacing: .12em }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: bold; line-height: 1.03; text-wrap: balance; letter-spacing: -.05em }
+h1 { font-size: clamp(3.15rem, 6.4vw, 5.9rem); margin-block: .25em }
+em { color: var(--berry) }
+h2 { font-size: clamp(2.15rem, 4.6vw, 3.85rem) }
+.hero p { max-width: 31em; font-size: 1.13rem }
+.hero figure img { width: 100%; border-radius: 50% 50% 1rem 1rem }
+.action { width: fit-content; background: var(--berry); color: white; text-decoration: none; font-weight: 700; padding: .78em 1.75em; border-radius: 3em; gap: 1.5em }
+.action:hover { background: #781035 }
+.hero .note { font-size: .9rem; font-weight: 600 }
+.story { border-top: 1px solid var(--line); text-align: center }
+.story p, .screens p { margin: .85rem auto; max-width: 36rem; justify-content: center }
+.pair { margin: 2rem auto; width: min(100%, 54rem); align-items: start }
+.pair img { border-radius: 1rem; width: 100%; aspect-ratio: 1.18; object-fit: cover }
+figcaption { font: bold clamp(1.18rem, 2.2vw, 1.7rem) Georgia, serif; text-align: left; padding-top: .9rem; letter-spacing: -.03em }
+figcaption b { font: 700 .8rem -apple-system,sans-serif; color: var(--berry) }
+.screens { background: var(--rose); text-align: center }
+.regions { justify-content: center; margin: 0 0 1rem; column-gap: .15rem }
+.regions a { padding: .3em .9em; font-size: .88rem; border-radius: 2em }
+.screens:not(:has(.panels:target)) a[href="#en"], .screens:has(#en:target) a[href="#en"],
+.screens:has(#en-GB:target) a[href="#en-GB"], .screens:has(#en-CA:target) a[href="#en-CA"] { color: white; background: var(--berry) }
+.panels { display: none; grid-auto-flow: column; grid-auto-columns: max(196px, calc((100% - 4rem) / 5)); gap: 1rem; overflow-x: auto; padding: .6rem .6rem 1rem; scroll-snap-type: x proximity; scroll-margin-top: 14rem }
+.panels:target, .screens:not(:has(.panels:target)) #en { display: grid }
+.panels a { scroll-snap-align: center; border-radius: .85rem }
+.panels img { width: 100%; border-radius: .85rem; box-shadow: 0 4px 18px #562b1a18 }
+.plans { grid-template-columns: 2fr 3fr }
+.plans img { width: 100%; border-radius: 50% }
+article.wrap { max-width: 42rem; min-height: 70vh }
+article h1 { font-size: clamp(2.45rem, 5vw, 4rem) }
+article h2 { font-size: 1.85rem; letter-spacing: -.035em; margin-top: 1.4em }
+article p { margin: .75em 0 }
+@media (max-width: 760px) {
+  :root { font-size: 100% }
+  header, footer { justify-content: center; gap: .5rem; flex-direction: column }
+  .hero, .plans { grid-template-columns: 1fr; text-align: center }
+  .hero { padding-top: 1.25rem; gap: 1.4rem }
+  .hero figure { grid-row: 1; width: min(84%, 320px); margin: auto }
+  .hero p, .action, .plans img { margin-inline: auto }
+  .hero .eyebrow img { display: none }
+  .eyebrow { justify-content: center }
+  .hero p { font-size: 1rem }
+  h1 { font-size: clamp(2.65rem, 10.5vw, 4.5rem) }
+  .pair { gap: .8rem }
+  .pair img { aspect-ratio: 1 }
+  figcaption { flex-direction: column; align-items: start; gap: .35em; font-size: 1.15rem }
+  .plans img { max-width: 240px }
+  .panels { grid-auto-columns: min(70vw, 286px) }
+  .regions a { font-size: .8rem; padding-inline: .55em }
+}
